@@ -52,6 +52,9 @@ body[data-edition="pfps"] .app-window { max-width: 1310px; }
   background-size: 500% 500%;
   background-repeat: no-repeat;
 }
+.costumes-1 { background-image: url("./art/costumes/sheet-1.webp"); }
+.costumes-2 { background-image: url("./art/costumes/sheet-2.webp"); }
+.costumes-3 { background-image: url("./art/costumes/sheet-3.webp"); }
 .pfp-name { display: block; text-align: center; padding: 7px 2px 5px; font: 600 12px/1.2 Tahoma, var(--sans); }
 .empty-files { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 230px; color: #404b54; }
 .empty-files p { margin: 0 0 5px; }
