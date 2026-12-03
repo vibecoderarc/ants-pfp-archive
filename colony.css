@@ -4,6 +4,30 @@
   height: 16px;
   color: #63685b;
 }
+.collections a { min-width: 93px; justify-content: center; }
+.collections a b { min-width: 21px; }
+.meme-folders {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 5px 8px;
+  border-top: 1px solid #f7f8f2;
+  border-bottom: 1px solid #a5aca7;
+  background: #e4e6df;
+}
+.meme-folders a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  color: #37434a;
+  font: 12px/1.25 Tahoma, var(--sans);
+}
+.meme-folders .icon { width: 15px; height: 15px; }
+.meme-folders a:hover { background: #edf0e9; }
+.meme-folders a[aria-current] { background: #d1dce2; border-color: #879ca7; }
+body[data-edition="archive"] .modes { grid-template-columns: minmax(76px,.9fr) minmax(98px,1.1fr); }
 .folders a[aria-current] .icon {
   color: #e8e9de;
 }
@@ -74,6 +98,10 @@ body[data-edition="archive"] .stage {
   }
 }
 @media (max-width: 640px) {
+  .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collections a { min-width: 0; }
+  .meme-folders { gap: 1px; padding: 4px; }
+  .meme-folders a { flex: 1; justify-content: center; gap: 3px; padding: 5px 2px; font-size: 11px; }
   body[data-edition="archive"] .workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "files" "viewer" "info";

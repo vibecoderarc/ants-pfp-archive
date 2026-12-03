@@ -30,14 +30,14 @@ const colonyFiles = [
 const isArchive = document.body.dataset.edition === 'archive';
 const imageDirectory = new URL('./art/', document.currentScript.src);
 const folders = {
-  all: { title: 'All files', path: 'A:\\colony\\pfps' },
-  inference: { title: 'Inference', path: 'A:\\colony\\pfps\\inference' },
-  trading: { title: 'Trading floor', path: 'A:\\colony\\pfps\\trading-floor' }
+  all: { title: 'All memes', path: 'A:\\colony\\memes' },
+  inference: { title: 'Inference', path: 'A:\\colony\\memes\\inference' },
+  trading: { title: 'Trading floor', path: 'A:\\colony\\memes\\trading-floor' }
 };
 
 const directions = {
   'colony-os': {
-    name: 'Colony OS', title: 'Inference Explorer', icon: 'window', pathIcon: 'folder',
+    name: 'Colony OS', title: isArchive ? 'Meme Explorer' : 'Inference Explorer', icon: 'window', pathIcon: 'folder',
     pathLabel: 'Address', path: 'A:\\colony\\inference', count: '2 files',
     collection: 'Files', detail: 'File properties', status: 'Inference', unit: 'file', color: '#354651',
     art: isArchive ? colonyFiles : colonyFiles.slice(0, 2)
@@ -242,15 +242,8 @@ function shareUrl() {
 async function copyImage() {
   const url = $('download').href;
   const name = current.piece.name;
-  if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') return openDialog('copy');
   try {
-    const imageData = fetch(url).then(async response => {
-      if (!response.ok) throw new Error('The image could not be loaded.');
-      const blob = await response.blob();
-      return blob.type === 'image/png' ? blob : blob.slice(0, blob.size, 'image/png');
-    });
-    // WebKit requires the clipboard request to begin inside the click gesture.
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': imageData })]);
+    await writePngToClipboard(url);
     announce(name + ' copied as an image.');
   } catch {
     if ($('download').href === url) openDialog('copy');

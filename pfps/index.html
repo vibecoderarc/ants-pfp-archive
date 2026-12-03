@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#354651">
+  <meta name="description" content="Browse 25 full-body ANTS profile pictures on clean backgrounds. Pick an original skin, preview the circular crop, and save or copy a PNG for X.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ANTS · Colony OS">
+  <meta property="og:description" content="25 collectible ant PFPs and eight AI and trading memes. Pick an ant for your profile or your replies.">
+  <meta property="og:url" content="https://vibecoderarc.github.io/ants-pfp-archive/pfps/">
+  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/pfps/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three full-body orange-ant character skins from Colony OS.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../colony-icon.png" type="image/png">
+  <link rel="stylesheet" href="../preview/desk.css">
+  <link rel="stylesheet" href="../colony.css?v=pfps">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="preload" as="image" href="./art/thumbnails.webp">
+  <script defer src="../media.js"></script>
+  <script defer src="./gallery.js"></script>
+  <title>ANTS · PFP Explorer</title>
+</head>
+<body data-theme="colony-os" data-edition="pfps" data-density="compact">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="g-ant" viewBox="0 0 28 22"><g fill="currentColor" stroke="none"><ellipse cx="6" cy="13" rx="5" ry="3.9" transform="rotate(-8 6 13)"/><ellipse cx="13.3" cy="12" rx="3.4" ry="2.8"/><ellipse cx="20.8" cy="9.4" rx="4.5" ry="4"/></g><path d="m17.7 6.5-.4-4 2.4-1m3.4 4 1.3-3.3 2.2.2M11.4 13.5l-3 3.5-.6 3m5-6 1 3.8.1 2.8m1.7-7.5 3.2 2.6 2.1 3.4"/></symbol>
+    <symbol id="g-window" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM2 20h20M8 20l1-3m7 3-1-3M6 7h12v7H6z"/></symbol>
+    <symbol id="g-folder" viewBox="0 0 24 24"><path d="M2.5 6.5h7l2 2h10v11h-19zM2.5 8.5v-4h7l2 2h8.5v2"/></symbol>
+    <symbol id="g-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="g-share" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-2a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1m6 3a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1"/></symbol>
+    <symbol id="g-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="g-copy" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM6 17H4V3h12v2"/></symbol>
+    <symbol id="g-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="g-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="g-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="g-large" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="g-small" viewBox="0 0 24 24"><path d="M2 2h4v4H2zM10 2h4v4h-4zM18 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4zM18 10h4v4h-4zM2 18h4v4H2zM10 18h4v4h-4zM18 18h4v4h-4z"/></symbol>
+  </svg>
+  <a class="skip" href="#portrait-grid">Skip to profile pictures</a>
+  <header class="switcher">
+    <div class="switcher-inner">
+      <div class="brand"><a href="./" aria-label="ANTS Colony OS home"><svg class="icon logo-ant" aria-hidden="true"><use href="#g-ant"/></svg>ANTS</a><span class="brand-rule"></span><span class="brand-caption">Colony OS</span></div>
+      <nav class="directions collections" aria-label="Collections">
+        <a href="./" aria-current="page"><span>PFPs</span><b>25</b></a>
+        <a href="../#colony-os"><span>Memes</span><b>8</b></a>
+      </nav>
+      <button type="button" class="share" id="share-gallery"><svg class="icon" aria-hidden="true"><use href="#g-share"/></svg><span>Share gallery</span></button>
+    </div>
+  </header>
+  <main class="desktop">
+    <section class="app-window" aria-labelledby="gallery-heading">
+      <header class="chrome"><div class="chrome-title"><span class="chrome-mark"><svg class="icon" aria-hidden="true"><use href="#g-window"/></svg></span><h1 id="gallery-heading">PFP Explorer</h1></div><button id="about-open" type="button" class="open-art help-button" title="About ANTS" aria-label="About ANTS">?</button></header>
+      <div class="pathbar"><span>Address</span><span class="path-field"><svg class="icon" aria-hidden="true"><use href="#g-folder"/></svg><span id="gallery-path">A:&#92;colony&#92;pfps</span></span><span id="file-count">25 files</span></div>
+      <div class="gallery-tools">
+        <label class="folder-select">Folder <select id="family"><option value="all">All PFPs</option><option value="desk">Desk crew</option><option value="chain">On-chain</option><option value="after">After hours</option><option value="alt">Alt skins</option></select></label>
+        <label class="finder"><svg class="icon" aria-hidden="true"><use href="#g-search"/></svg><input id="find-pfp" type="search" placeholder="Find a PFP" aria-label="Find a PFP" autocomplete="off" spellcheck="false"></label>
+        <div class="density" role="group" aria-label="Thumbnail size"><button type="button" data-size="compact" aria-pressed="true" title="Compact thumbnails" aria-label="Compact thumbnails"><svg class="icon" aria-hidden="true"><use href="#g-small"/></svg></button><button type="button" data-size="large" aria-pressed="false" title="Large thumbnails" aria-label="Large thumbnails"><svg class="icon" aria-hidden="true"><use href="#g-large"/></svg></button></div>
+      </div>
+      <div class="file-pane">
+        <div class="pfp-grid" id="portrait-grid" role="group" tabindex="-1" aria-label="PFP files">
+          <!-- Portrait files -->
+          <a class="pfp-file" data-skin="the-original" data-family="desk" data-description="The orange ant in a cream ringer shirt and light grey sneakers." href="./art/the-original.png" aria-label="Open The Original"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:0%;--tile-y:0%"></span><span class="pfp-name">The Original</span></a>
+          <a class="pfp-file" data-skin="night-shift" data-family="desk" data-description="The orange ant wears a charcoal zip-up hoodie, both antennae poking through the hood." href="./art/night-shift.png" aria-label="Open Night Shift"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:25%;--tile-y:0%"></span><span class="pfp-name">Night Shift</span></a>
+          <a class="pfp-file" data-skin="tape-reader" data-family="desk" data-description="The ant in a teal visor and rolled-up office sleeves with a strip of ticker tape." href="./art/tape-reader.png" aria-label="Open Tape Reader"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:50%;--tile-y:0%"></span><span class="pfp-name">Tape Reader</span></a>
+          <a class="pfp-file" data-skin="quant" data-family="desk" data-description="The ant in a cardigan, square spectacles and a tie, with a pocket calculator." href="./art/quant.png" aria-label="Open Quant"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:75%;--tile-y:0%"></span><span class="pfp-name">Quant</span></a>
+          <a class="pfp-file" data-skin="thermal-throttle" data-family="desk" data-description="The ant wears metal cooling fins and a fan across its chest." href="./art/thermal-throttle.png" aria-label="Open Thermal Throttle"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:100%;--tile-y:0%"></span><span class="pfp-name">Thermal Throttle</span></a>
+          <a class="pfp-file" data-skin="bag-holder" data-family="chain" data-description="Canvas satchels hang from the ant’s shoulders and belt." href="./art/bag-holder.png" aria-label="Open Bag Holder"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:0%;--tile-y:25%"></span><span class="pfp-name">Bag Holder</span></a>
+          <a class="pfp-file" data-skin="cold-wallet" data-family="chain" data-description="The ant wears an ice-blue puffer, a metal padlock and insulated boots." href="./art/cold-wallet.png" aria-label="Open Cold Wallet"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:25%;--tile-y:25%"></span><span class="pfp-name">Cold Wallet</span></a>
+          <a class="pfp-file" data-skin="liquidity-diver" data-family="chain" data-description="The ant peers out of a brass diving collar above a deep-green suit." href="./art/liquidity-diver.png" aria-label="Open Liquidity Diver"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:50%;--tile-y:25%"></span><span class="pfp-name">Liquidity Diver</span></a>
+          <a class="pfp-file" data-skin="proof-of-work" data-family="chain" data-description="The ant wears grey miner’s overalls, a headlamp and brown work boots." href="./art/proof-of-work.png" aria-label="Open Proof of Work"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:75%;--tile-y:25%"></span><span class="pfp-name">Proof of Work</span></a>
+          <a class="pfp-file" data-skin="block-builder" data-family="chain" data-description="The ant wears olive server-block armor with amber indicator lights." href="./art/block-builder.png" aria-label="Open Block Builder"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:100%;--tile-y:25%"></span><span class="pfp-name">Block Builder</span></a>
+          <a class="pfp-file" data-skin="packet-radio" data-family="desk" data-description="The ant carries a vintage field radio over a rust-colored utility jacket." href="./art/packet-radio.png" aria-label="Open Packet Radio"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:0%;--tile-y:50%"></span><span class="pfp-name">Packet Radio</span></a>
+          <a class="pfp-file" data-skin="floppy-knight" data-family="alt" data-description="The ant wears floppy-disk armor and carries a square disk shield." href="./art/floppy-knight.png" aria-label="Open Floppy Knight"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:25%;--tile-y:50%"></span><span class="pfp-name">Floppy Knight</span></a>
+          <a class="pfp-file" data-skin="hard-fork" data-family="chain" data-description="The ant’s coordinated outfit splits down the middle into burgundy and sage." href="./art/hard-fork.png" aria-label="Open Hard Fork"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:50%;--tile-y:50%"></span><span class="pfp-name">Hard Fork</span></a>
+          <a class="pfp-file" data-skin="pit-crew" data-family="after" data-description="The ant wears a cream pit suit with a burgundy check stripe." href="./art/pit-crew.png" aria-label="Open Pit Crew"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:75%;--tile-y:50%"></span><span class="pfp-name">Pit Crew</span></a>
+          <a class="pfp-file" data-skin="vinyl-selecta" data-family="after" data-description="The ant wears a bucket hat and satin jacket, with a small black record under one arm." href="./art/vinyl-selecta.png" aria-label="Open Vinyl Selecta"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:100%;--tile-y:50%"></span><span class="pfp-name">Vinyl Selecta</span></a>
+          <a class="pfp-file" data-skin="checkmate" data-family="after" data-description="The ant wears a checkerboard mantle and a rook-shaped crown." href="./art/checkmate.png" aria-label="Open Checkmate"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:0%;--tile-y:75%"></span><span class="pfp-name">Checkmate</span></a>
+          <a class="pfp-file" data-skin="sleep-mode" data-family="after" data-description="The ant wears striped blue pajamas, a soft nightcap and slippers." href="./art/sleep-mode.png" aria-label="Open Sleep Mode"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:25%;--tile-y:75%"></span><span class="pfp-name">Sleep Mode</span></a>
+          <a class="pfp-file" data-skin="blueprint" data-family="alt" data-description="An indigo cyanotype ant with pale drafting lines tracing its silhouette." href="./art/blueprint.png" aria-label="Open Blueprint"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:50%;--tile-y:75%"></span><span class="pfp-name">Blueprint</span></a>
+          <a class="pfp-file" data-skin="carbon-copy" data-family="alt" data-description="A monochrome grey ant with photocopier grain and black ink outlines." href="./art/carbon-copy.png" aria-label="Open Carbon Copy"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:75%;--tile-y:75%"></span><span class="pfp-name">Carbon Copy</span></a>
+          <a class="pfp-file" data-skin="copper-trace" data-family="alt" data-description="A copper-colored ant traced with oxidized teal circuits." href="./art/copper-trace.png" aria-label="Open Copper Trace"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:100%;--tile-y:75%"></span><span class="pfp-name">Copper Trace</span></a>
+          <a class="pfp-file" data-skin="stained-glass" data-family="alt" data-description="Amber, aqua and smoky blue glass panels form the ant’s body." href="./art/stained-glass.png" aria-label="Open Stained Glass"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:0%;--tile-y:100%"></span><span class="pfp-name">Stained Glass</span></a>
+          <a class="pfp-file" data-skin="keycap" data-family="alt" data-description="The ant wears chunky keyboard keycaps as a cap, shoulder pads and belt." href="./art/keycap.png" aria-label="Open Keycap"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:25%;--tile-y:100%"></span><span class="pfp-name">Keycap</span></a>
+          <a class="pfp-file" data-skin="solar-punk" data-family="after" data-description="The ant wears a green field jacket and a folded solar-panel cape." href="./art/solar-punk.png" aria-label="Open Solar Punk"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:50%;--tile-y:100%"></span><span class="pfp-name">Solar Punk</span></a>
+          <a class="pfp-file" data-skin="time-lock" data-family="chain" data-description="The ant wears a teal timekeeper’s coat with brass clockwork details." href="./art/time-lock.png" aria-label="Open Time Lock"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:75%;--tile-y:100%"></span><span class="pfp-name">Time Lock</span></a>
+          <a class="pfp-file" data-skin="dead-pixel" data-family="alt" data-description="The ant wears a berry arcade jacket and pixel boots, with square pixels breaking off its jacket." href="./art/dead-pixel.png" aria-label="Open Dead Pixel"><span class="pfp-thumb" aria-hidden="true" style="--tile-x:100%;--tile-y:100%"></span><span class="pfp-name">Dead Pixel</span></a>
+          <!-- End portrait files -->
+        </div>
+        <div class="empty-files" id="empty-files" hidden><p>No matching PFPs.</p><button class="os-button" id="reset-filters" type="button">Show all PFPs</button></div>
+      </div>
+      <footer class="statusbar"><span id="gallery-status" role="status">25 PFPs · Select a file to copy or download</span><span>600 × 600 px · PNG</span></footer>
+    </section>
+  </main>
+  <dialog class="dialog file-dialog" id="skin-dialog" aria-labelledby="skin-name">
+    <div class="chrome"><div class="chrome-title"><svg class="icon" aria-hidden="true"><use href="#g-window"/></svg><span id="skin-filename">Profile picture</span></div><button type="button" class="open-art" id="skin-close" aria-label="Close profile picture"><svg class="icon" aria-hidden="true"><use href="#g-close"/></svg></button></div>
+    <div class="skin-detail">
+      <div class="skin-canvas"><img id="skin-image" width="600" height="600" alt=""></div>
+      <div class="skin-properties">
+        <span class="panel-title">File properties</span><h2 id="skin-name">Profile picture</h2><p class="skin-family" id="skin-family"></p>
+        <div class="crop-sample"><span class="crop-avatar" id="skin-crop" aria-hidden="true"></span><span>Profile crop<small>48 × 48 on screen</small></span></div>
+        <div class="skin-actions">
+          <a class="action primary" id="save-skin" download><svg class="icon" aria-hidden="true"><use href="#g-down"/></svg>Download PNG</a>
+          <button type="button" class="action" id="copy-skin"><svg class="icon" aria-hidden="true"><use href="#g-copy"/></svg>Copy image</button>
+          <button type="button" class="action" id="share-skin"><svg class="icon" aria-hidden="true"><use href="#g-share"/></svg>Share PFP</button>
+        </div>
+        <p id="skin-feedback" class="skin-feedback" role="status"></p>
+      </div>
+    </div>
+    <div class="modal-bottom"><span>600 × 600 px · PNG</span><div class="file-pager" role="group" aria-label="Browse PFPs"><button id="previous-skin" type="button" aria-label="Previous PFP" title="Previous PFP"><svg class="icon" aria-hidden="true"><use href="#g-left"/></svg></button><button id="next-skin" type="button" aria-label="Next PFP" title="Next PFP"><svg class="icon" aria-hidden="true"><use href="#g-right"/></svg></button></div></div>
+  </dialog>
+  <dialog class="dialog small-dialog" id="about-dialog" aria-labelledby="about-title"><div class="dialog-head"><h2 id="about-title">About ANTS</h2><button type="button" data-dismiss="about-dialog" aria-label="Close about"><svg class="icon" aria-hidden="true"><use href="#g-close"/></svg></button></div><p>ANTS is an independent, Anthropic-inspired PFP project. Every skin starts with the same orange ant.</p><p>The Memes folder takes him to the inference lab and the trading floor, with captioned PNGs for replies.</p><a class="action primary" href="../#colony-os">Open Memes</a></dialog>
+  <dialog class="dialog small-dialog" id="link-dialog" aria-labelledby="link-title"><div class="dialog-head"><h2 id="link-title">Share link</h2><button type="button" data-dismiss="link-dialog" aria-label="Close share link"><svg class="icon" aria-hidden="true"><use href="#g-close"/></svg></button></div><label for="link-value">Copy this address</label><input id="link-value" type="text" readonly spellcheck="false"></dialog>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
