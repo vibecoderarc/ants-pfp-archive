@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7eb">
+  <meta name="description" content="The original ANTS collection. Browse twelve orange-ant PFPs and download a PNG.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ANTS — The PFP Archive">
+  <meta property="og:description" content="Browse the original twelve orange-ant PFPs.">
+  <meta property="og:url" content="https://vibecoderarc.github.io/ants-pfp-archive/classic.html">
+  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/art/the-original.png">
+  <meta property="og:image:alt" content="The original orange ANTS mascot.">
+  <meta name="twitter:card" content="summary">
+  <title>ANTS — The PFP Archive</title>
+  <link rel="icon" href="./art/favicon.png" type="image/png">
+  <link rel="preload" href="./fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#archive">Skip to the PFP archive</a>
+  <svg class="symbol-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><g fill="currentColor" stroke="none"><circle cx="7.6" cy="7.6" r="1.5"/><circle cx="16.4" cy="7.6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="7.6" cy="16.4" r="1.5"/><circle cx="16.4" cy="16.4" r="1.5"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx=".9"/><rect x="14" y="3.5" width="6.5" height="6.5" rx=".9"/><rect x="3.5" y="14" width="6.5" height="6.5" rx=".9"/><rect x="14" y="14" width="6.5" height="6.5" rx=".9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15.5 5.5V5A2 2 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2 2 0 0 0 5 15.5h.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3.5v11m-4-4 4 4 4-4M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6m4-10 6-6M4 20l6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-10"/></symbol>
+  </svg>
+  <header class="masthead" id="top">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top" aria-label="ANTS home"><span class="brand-mark" aria-hidden="true"><i class="feeler feeler-a"></i><i class="feeler feeler-b"></i><i class="bug-eye eye-a"></i><i class="bug-eye eye-b"></i><i class="bug-smile"></i></span><span>ANTS</span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link archive-link" href="#archive">Archive</a>
+        <a class="nav-link" href="#about">About</a>
+        <button class="button random-button" type="button" id="random-ant"><svg class="icon"><use href="#i-dice"/></svg><span>Random ant</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Anthropic-inspired PFPs</p>
+          <h1 id="hero-title">Meet the<br><em>colony.</em></h1>
+          <p class="intro">One very unbothered orange ant. Twelve different moods. Pick one for your profile or drop it in the replies.</p>
+          <a class="button primary hero-button" href="./"><svg class="icon"><use href="#i-grid"/></svg>Open Colony OS</a>
+        </div>
+        <div class="hero-art">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="halftone halftone-left" aria-hidden="true"></div>
+          <div class="halftone halftone-right" aria-hidden="true"></div>
+          <span class="spark spark-one" aria-hidden="true"></span><span class="spark spark-two" aria-hidden="true"></span><span class="spark spark-three" aria-hidden="true"></span>
+          <img class="colony-art" src="./art/colony.webp" width="1240" height="827" fetchpriority="high" alt="Three orange ants from the colony, with the thoughtful original between a record collector and a raincoat-clad friend.">
+        </div>
+      </div>
+    </section>
+    <section class="archive wrap" id="archive" aria-labelledby="archive-title">
+      <div class="archive-heading">
+        <h2 id="archive-title">The archive<span class="title-dot">.</span></h2>
+        <span class="collection-count" id="collection-count">12 PFPs</span>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by crew">
+          <button type="button" class="filter" data-crew="all" aria-pressed="true">All ants</button>
+          <button type="button" class="filter" data-crew="Day crew" aria-pressed="false">Day crew</button>
+          <button type="button" class="filter" data-crew="Night crew" aria-pressed="false">Night crew</button>
+          <button type="button" class="filter" data-crew="Wildcards" aria-pressed="false">Wildcards</button>
+        </div>
+        <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Search the PFP archive</span><input id="search" type="search" placeholder="Search ants" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="card-grid" id="card-grid"></div>
+      <p class="sr-only" id="results-status" role="status" aria-live="polite"></p>
+      <div class="empty-state" id="empty-state" hidden><h3>No ants found.</h3><p>Try another name or reset the filters.</p><button type="button" id="reset-filters" class="button secondary">Show all ants</button></div>
+      <noscript><p>Enable JavaScript to search and copy images. You can also download the complete collection one portrait at a time.</p><div class="no-js-links" id="static-links">
+        <a href="./art/the-original.png" download>The Original</a> · <a href="./art/dead-air.png" download>Dead Air</a> · <a href="./art/rain-check.png" download>Rain Check</a> · <a href="./art/spore-scout.png" download>Spore Scout</a> · <a href="./art/noodle-break.png" download>Noodle Break</a> · <a href="./art/flash-mob.png" download>Flash Mob</a> · <a href="./art/moon-mail.png" download>Moon Mail</a> · <a href="./art/breadwinner.png" download>Breadwinner</a> · <a href="./art/high-score.png" download>High Score</a> · <a href="./art/moth-hour.png" download>Moth Hour</a> · <a href="./art/static-cling.png" download>Static Cling</a> · <a href="./art/cloud-nine.png" download>Cloud Nine</a>
+      </div></noscript>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div class="about-portrait"><img src="./art/thumbs/the-original.jpg" alt="" loading="lazy"></div>
+        <div class="about-copy"><h2 id="about-title">Why ants?</h2><p>It started with the “ant” in Anthropic and an idea for a token paired with Anthropic stock. The chain and pairing details are still open. For now, the colony lives in profile pictures and reply threads.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top" aria-label="ANTS, back to top">ANTS<span>.</span></a><p>Independent community art.</p><a class="footer-top" href="#top">Back to top</a></div></footer>
+  <template id="ant-card-template">
+    <article class="ant-card">
+      <button type="button" class="art-button" aria-haspopup="dialog">
+        <img width="480" height="480" decoding="async" alt="">
+        <span class="expand-cue" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+      </button>
+      <div class="card-info"><h3 class="card-title"></h3><p class="card-crew"></p></div>
+      <div class="card-actions">
+        <button type="button" class="card-action card-copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+        <a class="card-action card-save" download><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Download</a>
+      </div>
+    </article>
+  </template>
+  <dialog id="portrait-dialog" aria-labelledby="portrait-title" aria-describedby="portrait-caption">
+    <div class="dialog-box">
+      <button autofocus type="button" class="icon-button close-button" id="close-portrait" aria-label="Close portrait"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="portrait-stage"><img id="portrait-image" alt=""></div>
+      <div class="portrait-detail">
+        <p class="detail-crew" id="portrait-crew"></p>
+        <h2 id="portrait-title"></h2>
+        <p id="portrait-caption"></p>
+        <div class="detail-actions">
+          <button type="button" class="button primary" id="copy-portrait"><svg class="icon"><use href="#i-copy"/></svg><span>Copy image</span></button>
+          <a class="button secondary" id="save-portrait" download><svg class="icon"><use href="#i-save"/></svg>Download PNG</a>
+        </div>
+        <p class="copy-help" id="copy-help" role="status" hidden></p>
+        <div class="pager"><button type="button" id="previous-ant">Previous</button><span id="portrait-position"></span><button type="button" id="next-ant">Next</button></div>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

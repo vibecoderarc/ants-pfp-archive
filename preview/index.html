@@ -6,13 +6,22 @@
   <meta name="theme-color" content="#354651">
   <meta name="description" content="Try three ANTS art directions. Pick a deadpan ant for your profile or copy a captioned meme for your replies.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ANTS — The preview desk">
-  <meta property="og:description" content="Six ants. Three strange little computers. Pick a PFP or grab a reply.">
-  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/preview/art/sold-here.png">
+  <meta property="og:title" content="ANTS · Colony OS">
+  <meta property="og:description" content="An orange cardboard ant in the inference lab and on the trading floor. Open a PFP or a captioned reply.">
+  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/preview/art/still-thinking.png">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="../art/favicon.png" type="image/png">
+  <script>
+    if (!location.hash || /^#colony-os(?:\/|$)/.test(location.hash)) {
+      const release = new URL('../', location.href);
+      release.search = location.search;
+      release.searchParams.set('edition', 'colony-os');
+      release.hash = location.hash;
+      location.replace(release.href);
+    }
+  </script>
   <link rel="stylesheet" href="./desk.css">
-  <script defer src="./desk.js"></script>
+  <script defer src="./desk.js?v=colony-1"></script>
   <title>ANTS — The preview desk</title>
 </head>
 <body data-theme="colony-os">
@@ -32,9 +41,9 @@
   <a class="skip" href="#desk-content">Skip to artwork</a>
   <header class="switcher">
     <div class="switcher-inner">
-      <div class="brand"><a href="#colony-os" aria-label="ANTS preview desk home"><svg class="icon logo-ant" aria-hidden="true"><use href="#s-ant"/></svg>ANTS</a><span class="brand-rule"></span><span class="brand-caption">Preview desk</span></div>
+      <div class="brand"><a href="../" aria-label="ANTS Colony OS home"><svg class="icon logo-ant" aria-hidden="true"><use href="#s-ant"/></svg>ANTS</a><span class="brand-rule"></span><span class="brand-caption">Preview desk</span></div>
       <nav class="directions" aria-label="Choose a design">
-        <a href="#colony-os" data-direction="colony-os" aria-current="page"><b>A</b><span>Colony OS</span></a>
+        <a href="../#colony-os" data-direction="colony-os" aria-current="page"><b>A</b><span>Colony OS</span></a>
         <a href="#night-terminal" data-direction="night-terminal"><b>B</b><span>Night Terminal</span></a>
         <a href="#save-state" data-direction="save-state"><b>C</b><span>Save State</span></a>
       </nav>

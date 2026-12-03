@@ -1,0 +1,99 @@
+/* The production archive shares the silver Inference Explorer window. */
+.folders .icon {
+  width: 16px;
+  height: 16px;
+  color: #63685b;
+}
+.folders a[aria-current] .icon {
+  color: #e8e9de;
+}
+body[data-edition="archive"] .thumb {
+  background-image: url("./preview/art/colony-thumbs.webp");
+  background-size: 800% 100%;
+}
+body[data-edition="archive"] .file-list {
+  gap: 3px;
+}
+body[data-edition="archive"] .file-choice {
+  min-height: 46px;
+  padding: 5px 6px;
+}
+body[data-edition="archive"] .viewer {
+  display: flex;
+  flex-direction: column;
+}
+body[data-edition="archive"] .viewer-head {
+  gap: 7px;
+  padding: 3px 7px 3px 10px;
+}
+body[data-edition="archive"] .stage {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+.file-pager {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.file-pager button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 25px;
+  padding: 3px;
+  color: #34414a;
+  background: #e0e2dc;
+  border: 1px solid #919997;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #bcc0bc;
+}
+.file-pager button:hover { background: #f1f2ed; }
+.file-pager button:active { box-shadow: inset 1px 1px #9ba39e; }
+.file-pager .icon { width: 13px; height: 13px; stroke-width: 2.2; }
+.file-text strong { overflow-wrap: anywhere; }
+@media (min-width: 1001px) {
+  body[data-edition="archive"] .brand-caption { font-size: 13px; }
+  body[data-edition="archive"] .file-thumb { width: 38px; height: 38px; }
+}
+@media (max-width: 1000px) {
+  body[data-edition="archive"] .workspace {
+    grid-template-areas: "files files" "viewer info";
+  }
+  body[data-edition="archive"] .files { min-width: 0; }
+  body[data-edition="archive"] .file-list {
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #9da7a9 #e4e5df;
+  }
+  body[data-edition="archive"] .file-choice {
+    flex: 0 0 139px;
+    gap: 7px;
+  }
+}
+@media (max-width: 640px) {
+  body[data-edition="archive"] .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "files" "viewer" "info";
+  }
+  body[data-edition="archive"] .file-list { padding: 3px; }
+  body[data-edition="archive"] .file-choice {
+    flex: 0 0 88px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 2px;
+    text-align: center;
+  }
+  body[data-edition="archive"] .file-thumb { width: 38px; height: 38px; }
+  body[data-edition="archive"] .file-text strong { font-size: 10px; }
+  body[data-edition="archive"] .file-text small { display: none; }
+  body[data-edition="archive"] .file-pager button { width: 32px; height: 28px; }
+  body[data-edition="archive"] .stage { flex: none; }
+  .folders .icon { width: 13px; height: 13px; }
+}
+@media (max-width: 355px) {
+  .folders .icon { display: none; }
+}
