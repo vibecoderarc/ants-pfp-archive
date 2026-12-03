@@ -71,7 +71,7 @@ export function createPrinter({replaceRoute,shareText,routeUrl}) {
       const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Print failed')),'image/png'));
       if(revision!==version)return;
       const nextUrl=URL.createObjectURL(blob), previous=lastUrl;lastUrl=nextUrl;
-      output.src=nextUrl;output.alt=current[1]+(caption.value.trim()?' with the caption “'+caption.value.trim()+'”.':' without a caption.');
+      output.src=nextUrl;output.alt=current[1]+(caption.value.trim()?' with the caption “'+caption.value.trim()+'”':' without a caption.');
       preview.href=nextUrl;preview.hidden=false;loading.hidden=true;
       download.href=nextUrl;download.download='ants-'+current[0]+'-custom.png';download.removeAttribute('aria-disabled');copy.disabled=false;
       if(previous)URL.revokeObjectURL(previous);
