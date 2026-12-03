@@ -3,16 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf7eb">
-  <meta name="description" content="Meet the ANTS colony. Browse 12 original orange ant PFPs, copy your favourite, or download a PNG for your profile and replies.">
+  <meta name="theme-color" content="#354651">
+  <meta name="description" content="Try three ANTS art directions. Download a deadpan ant for your profile or copy a captioned meme for your replies.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ANTS — The PFP Archive">
-  <meta property="og:description" content="One very unbothered orange ant. Twelve different moods. Pick yours from the colony.">
+  <meta property="og:description" content="Try Colony OS, Night Terminal, and Save State. Pick a PFP or grab a captioned reply.">
   <meta property="og:url" content="https://vibecoderarc.github.io/ants-pfp-archive/">
-  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/art/the-original.png">
-  <meta property="og:image:alt" content="The original orange ANTS mascot with its silver headphones and knowing smile.">
+  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/preview/art/sold-here.png">
+  <meta property="og:image:alt" content="A flash-lit ant watches a trading chart take off just after its sell marker.">
   <meta name="twitter:card" content="summary">
   <title>ANTS — The PFP Archive</title>
+  <script>
+    // Keep shared artwork and archive links opening in their original gallery.
+    if (!location.hash || /^#(colony-os|night-terminal|save-state)(\/|$)/.test(location.hash)) {
+      location.replace('./preview/' + location.search + location.hash);
+    }
+  </script>
   <link rel="icon" href="./art/favicon.png" type="image/png">
   <link rel="preload" href="./fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
@@ -48,7 +54,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span>Anthropic-inspired PFPs</p>
           <h1 id="hero-title">Meet the<br><em>colony.</em></h1>
           <p class="intro">One very unbothered orange ant. Twelve different moods. Pick one for your profile or drop it in the replies.</p>
-          <a class="button primary hero-button" href="#archive"><svg class="icon"><use href="#i-grid"/></svg>Explore PFPs</a>
+          <a class="button primary hero-button" href="./preview/"><svg class="icon"><use href="#i-grid"/></svg>Open the preview desk</a>
         </div>
         <div class="hero-art">
           <div class="sun" aria-hidden="true"></div>

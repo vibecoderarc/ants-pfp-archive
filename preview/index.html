@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#354651">
+  <meta name="description" content="Try three ANTS art directions. Pick a deadpan ant for your profile or copy a captioned meme for your replies.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ANTS — The preview desk">
+  <meta property="og:description" content="Six ants. Three strange little computers. Pick a PFP or grab a reply.">
+  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/preview/art/sold-here.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../art/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./desk.css">
+  <script defer src="./desk.js"></script>
+  <title>ANTS — The preview desk</title>
+</head>
+<body data-theme="colony-os">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="s-ant" viewBox="0 0 28 22"><g fill="currentColor" stroke="none"><ellipse cx="6" cy="13" rx="5" ry="3.9" transform="rotate(-8 6 13)"/><ellipse cx="13.3" cy="12" rx="3.4" ry="2.8"/><ellipse cx="20.8" cy="9.4" rx="4.5" ry="4"/></g><path d="m17.7 6.5-.4-4 2.4-1m3.4 4 1.3-3.3 2.2.2M11.4 13.5l-3 3.5-.6 3m5-6 1 3.8.1 2.8m1.7-7.5 3.2 2.6 2.1 3.4"/></symbol>
+    <symbol id="s-share" viewBox="0 0 24 24"><path d="m10 13 4-4M8 15l-1.3 1.3a3.5 3.5 0 0 1-5-4.9l4-4a3.5 3.5 0 0 1 5 0M14 8l1.2-1.2a3.5 3.5 0 0 1 5 5l-3.9 3.8a3.5 3.5 0 0 1-5 0" transform="translate(1 0)"/></symbol>
+    <symbol id="s-window" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM2 20h20M8 20l1-3m7 3-1-3M6 7h12v7H6z"/></symbol>
+    <symbol id="s-terminal" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM5 8l4 3-4 3m6 1h6"/></symbol>
+    <symbol id="s-card" viewBox="0 0 24 24"><path d="M4 2h13l3 3v17H4zM8 2v6h8V2M7 13h10v6H7z"/></symbol>
+    <symbol id="s-folder" viewBox="0 0 24 24"><path d="M2.5 6.5h7l2 2h10v11h-19zM2.5 8.5v-4h7l2 2h8.5v2"/></symbol>
+    <symbol id="s-copy" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM6 17H4V3h12v2"/></symbol>
+    <symbol id="s-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="s-open" viewBox="0 0 24 24"><path d="M14 3h7v7M10 21H3v-7m0 7 7-7m4-4 7-7"/></symbol>
+    <symbol id="s-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="s-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <a class="skip" href="#desk-content">Skip to artwork</a>
+  <header class="switcher">
+    <div class="switcher-inner">
+      <div class="brand"><a href="#colony-os" aria-label="ANTS preview desk home"><svg class="icon logo-ant" aria-hidden="true"><use href="#s-ant"/></svg>ANTS</a><span class="brand-rule"></span><span class="brand-caption">Preview desk</span></div>
+      <nav class="directions" aria-label="Choose a design">
+        <a href="#colony-os" data-direction="colony-os" aria-current="page"><b>A</b><span>Colony OS</span></a>
+        <a href="#night-terminal" data-direction="night-terminal"><b>B</b><span>Night Terminal</span></a>
+        <a href="#save-state" data-direction="save-state"><b>C</b><span>Save State</span></a>
+      </nav>
+      <button id="share" class="share" type="button" aria-label="Copy share link for this view"><svg class="icon" aria-hidden="true"><use href="#s-share"/></svg><span>Share view</span></button>
+    </div>
+  </header>
+  <main id="desk-content" class="desktop" tabindex="-1">
+    <section class="app-window" aria-labelledby="app-title">
+      <header class="chrome">
+        <div class="chrome-title"><span class="chrome-mark"><svg class="icon" aria-hidden="true"><use id="app-icon" href="#s-window"/></svg></span><h1 id="app-title">Inference Explorer</h1></div>
+        <button type="button" id="open-art" class="open-art" title="Enlarge artwork" aria-label="Enlarge artwork"><svg class="icon" aria-hidden="true"><use href="#s-open"/></svg></button>
+      </header>
+      <div class="pathbar"><span id="path-label">Address</span><span class="path-field"><svg class="icon" aria-hidden="true"><use id="path-icon" href="#s-folder"/></svg><span id="path-text">A:&#92;colony&#92;inference</span></span><span id="file-count">2 files</span></div>
+      <div class="workspace">
+        <section class="files" aria-labelledby="files-title">
+          <h2 class="panel-title" id="files-title">Files</h2>
+          <div id="file-list" class="file-list" role="group" aria-label="Choose artwork"></div>
+        </section>
+        <section class="viewer" aria-labelledby="file-name">
+          <div class="viewer-head"><svg class="icon" aria-hidden="true"><use id="viewer-icon" href="#s-window"/></svg><span id="file-name">still-thinking.png</span></div>
+          <div class="stage"><img id="art" src="./art/still-thinking.png" width="800" height="800" alt="The orange ant waits beside a beige CRT with its progress bar stuck at 99 percent." fetchpriority="high"></div>
+        </section>
+        <section class="inspector" aria-labelledby="scene-title">
+          <div class="file-detail">
+            <p class="panel-title" id="detail-label">File properties</p>
+            <h2 id="scene-title">Still Thinking</h2>
+            <p class="punchline" id="punchline">“it did say a few seconds.”</p>
+          </div>
+          <div class="avatar-line"><span id="avatar" class="thumb avatar" aria-hidden="true"></span><div><strong>Profile crop</strong><small>48 × 48 on screen</small></div></div>
+          <div class="export">
+            <div class="panel-title" id="export-label">Export as</div>
+            <div class="modes" role="group" aria-labelledby="export-label"><button type="button" data-mode="pfp" aria-pressed="true">PFP</button><button type="button" data-mode="reply" aria-pressed="false">Captioned reply</button></div>
+            <div class="actions"><a class="action primary" id="download" href="./art/still-thinking.png" download="ants-still-thinking.png"><svg class="icon" aria-hidden="true"><use href="#s-down"/></svg>Download PNG</a><button type="button" class="action" id="copy"><svg class="icon" aria-hidden="true"><use href="#s-copy"/></svg>Copy image</button></div>
+          </div>
+        </section>
+      </div>
+      <footer class="statusbar"><span id="status-context">Inference / file 1 of 2</span><span id="dimensions">800 × 800 px · PNG</span></footer>
+    </section>
+    <noscript><section class="noscript"><h2>Download a PFP</h2><p>The design switcher uses JavaScript. All six portraits are available here.</p><p><a href="./art/still-thinking.png" download>Still Thinking</a> · <a href="./art/context-full.png" download>Context Full</a> · <a href="./art/sold-here.png" download>Sold Here</a> · <a href="./art/round-trip.png" download>Round Trip</a> · <a href="./art/exit-liquidity.png" download>Exit Liquidity</a> · <a href="./art/early-again.png" download>Early Again</a></p></section></noscript>
+  </main>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title">Artwork</h2><button type="button" id="close-dialog" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#s-close"/></svg></button></div>
+    <p id="dialog-help" hidden></p>
+    <img id="dialog-image" alt="" hidden>
+    <div id="share-fallback" hidden><label for="share-url">Link to this view</label><input id="share-url" type="text" readonly spellcheck="false"></div>
+    <a id="dialog-download" class="action primary" download hidden><svg class="icon" aria-hidden="true"><use href="#s-down"/></svg>Download PNG</a>
+  </dialog>
+</body>
+</html>
