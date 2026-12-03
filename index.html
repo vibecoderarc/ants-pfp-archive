@@ -4,33 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#354651">
-  <meta name="description" content="Open Colony OS for 25 full-body ANTS profile pictures and eight grainy AI and trading memes. Copy or download any PNG.">
+  <meta name="description" content="Enter the ANTS Inference Lab to run a swarm, print a meme, collect stickers, play Memory Cache, or browse the art archive.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ANTS · Colony OS">
-  <meta property="og:description" content="25 collectible ant PFPs and eight photocopied scene memes from the inference lab and trading floor.">
+  <meta property="og:description" content="Run a swarm, print a custom reply, collect reaction stickers, or play the daily game inside the ANTS lab.">
   <meta property="og:url" content="https://vibecoderarc.github.io/ants-pfp-archive/">
-  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/pfps/share.jpg">
+  <meta property="og:image" content="https://vibecoderarc.github.io/ants-pfp-archive/lab/art/desk-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Three full-body orange-ant profile pictures from Colony OS.">
+  <meta property="og:image:alt" content="The orange ant at a glowing CRT in the Colony OS Inference Lab.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./colony-icon.png" type="image/png">
   <link rel="stylesheet" href="./preview/desk.css">
-  <link rel="stylesheet" href="./colony.css?v=pfps">
+  <link rel="stylesheet" href="./colony.css?v=lab1">
   <script>
     if (/^#(?:ant\/|about$)/.test(location.hash)) {
       location.replace('./classic.html' + location.search + location.hash);
     } else if (/^#(?:night-terminal|save-state)(?:\/|$)/.test(location.hash)) {
       location.replace('./preview/' + location.search + location.hash);
-    } else if (/^#pfp\//.test(location.hash) ||
-      ((!location.hash || location.hash === '#top' || location.hash === '#archive') &&
-       !new URLSearchParams(location.search).has('folder') &&
-       new URLSearchParams(location.search).get('edition') !== 'colony-os')) {
-      location.replace('./pfps/' + location.search + (/^#pfp\//.test(location.hash) ? location.hash : ''));
+    } else if (/^#pfp\//.test(location.hash) || location.hash === '#archive') {
+      location.replace('./pfps/' + location.search + (location.hash === '#archive' ? '' : location.hash));
+    } else if ((!location.hash || location.hash === '#top') &&
+      !new URLSearchParams(location.search).has('folder') &&
+      new URLSearchParams(location.search).get('edition') !== 'colony-os') {
+      location.replace('./lab/' + location.search);
     }
   </script>
   <script defer src="./media.js"></script>
-  <script defer src="./preview/desk.js?v=colony-2"></script>
+  <script defer src="./preview/desk.js?v=lab1"></script>
   <title>ANTS · Colony OS</title>
 </head>
 <body data-theme="colony-os" data-edition="archive">
@@ -52,8 +53,9 @@
   <a class="skip" href="#desk-content">Skip to artwork</a>
   <header class="switcher" id="top">
     <div class="switcher-inner">
-      <div class="brand"><a href="./pfps/" aria-label="ANTS Colony OS home"><svg class="icon logo-ant" aria-hidden="true"><use href="#s-ant"/></svg>ANTS</a><span class="brand-rule"></span><span class="brand-caption">Colony OS</span></div>
-      <nav class="directions collections" aria-label="Collections">
+      <div class="brand"><a href="./lab/" aria-label="ANTS Colony OS home"><svg class="icon logo-ant" aria-hidden="true"><use href="#s-ant"/></svg>ANTS</a><span class="brand-rule"></span><span class="brand-caption">Colony OS</span></div>
+      <nav class="directions collections" aria-label="Main navigation">
+        <a href="./lab/"><span>Desktop</span></a>
         <a href="./pfps/"><span>PFPs</span><b>25</b></a>
         <a href="./#colony-os" aria-current="page"><span>Memes</span><b>8</b></a>
       </nav>
@@ -92,6 +94,7 @@
             <div class="panel-title" id="export-label">Export as</div>
             <div class="modes" role="group" aria-labelledby="export-label"><button type="button" data-mode="pfp" aria-pressed="true">Clean image</button><button type="button" data-mode="reply" aria-pressed="false">Captioned reply</button></div>
             <div class="actions"><a class="action primary" id="download" href="./preview/art/still-thinking.png" download="ants-still-thinking.png"><svg class="icon" aria-hidden="true"><use href="#s-down"/></svg>Download PNG</a><button type="button" class="action" id="copy"><svg class="icon" aria-hidden="true"><use href="#s-copy"/></svg>Copy image</button></div>
+            <a class="remix-link" id="remix" href="./lab/#reply?scene=still-thinking">Remix in Reply Printer</a>
           </div>
         </section>
       </div>

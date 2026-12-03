@@ -98,7 +98,7 @@ body[data-edition="archive"] .stage {
   }
 }
 @media (max-width: 640px) {
-  .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .collections a { min-width: 0; }
   .meme-folders { gap: 1px; padding: 4px; }
   .meme-folders a { flex: 1; justify-content: center; gap: 3px; padding: 5px 2px; font-size: 11px; }
@@ -125,3 +125,5 @@ body[data-edition="archive"] .stage {
 @media (max-width: 355px) {
   .folders .icon { display: none; }
 }
+
+.remix-link { display:inline-block; margin-top:12px; color:#334d50; text-decoration:underline; text-underline-offset:3px; font:600 13px/1.4 var(--sans); }

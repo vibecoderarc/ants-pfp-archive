@@ -1,0 +1,28 @@
+// Positions follow the published PFP contact sheet, row by row.
+export const portraits = [
+  ["the-original","The Original"],
+  ["night-shift","Night Shift"],
+  ["tape-reader","Tape Reader"],
+  ["quant","Quant"],
+  ["thermal-throttle","Thermal Throttle"],
+  ["bag-holder","Bag Holder"],
+  ["cold-wallet","Cold Wallet"],
+  ["liquidity-diver","Liquidity Diver"],
+  ["proof-of-work","Proof of Work"],
+  ["block-builder","Block Builder"],
+  ["packet-radio","Packet Radio"],
+  ["floppy-knight","Floppy Knight"],
+  ["hard-fork","Hard Fork"],
+  ["pit-crew","Pit Crew"],
+  ["vinyl-selecta","Vinyl Selecta"],
+  ["checkmate","Checkmate"],
+  ["sleep-mode","Sleep Mode"],
+  ["blueprint","Blueprint"],
+  ["carbon-copy","Carbon Copy"],
+  ["copper-trace","Copper Trace"],
+  ["stained-glass","Stained Glass"],
+  ["keycap","Keycap"],
+  ["solar-punk","Solar Punk"],
+  ["time-lock","Time Lock"],
+  ["dead-pixel","Dead Pixel"]
+];
