@@ -182,8 +182,6 @@ function render() {
   if (artImage.src !== src) artImage.src = src;
   $('download').href = src;
   $('download').download = 'ants-' + filename;
-  const remix = $('remix');
-  if (isArchive && remix) remix.href = new URL('lab/#reply?scene=' + piece.id, location.href).href;
   updateFiles(current);
 }
 

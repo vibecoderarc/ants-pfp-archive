@@ -49,7 +49,7 @@ h2{font-size:clamp(26px,2.8vw,43px);line-height:1.1;letter-spacing:-.065em}
 .pick i,.reply i{font-style:normal;color:#6c6255}
 .pick:hover,.reply:hover{transform:translateY(-3px);box-shadow:3px 4px 0 var(--ink)}
 .replies{margin:46px 0 54px}
-.reply-grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.reply-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .reply{display:grid;grid-template-columns:clamp(58px,6vw,82px) 1fr auto;align-items:center;gap:12px;padding:12px;background:#f4eddf;border:1px solid var(--line);border-radius:13px}
 .scene{aspect-ratio:1;border-radius:6px;background-image:url('./preview/art/colony-thumbs.webp');background-size:800% 100%}
 .thumb-two{background-position:42.8571% center}
