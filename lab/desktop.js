@@ -1,4 +1,4 @@
-const uploads = [
+const stickers = [
   ['paper-trail', 'Paper Trail', 'An ant peeks out from a pile of printer paper.'],
   ['burnt-out', 'Burnt Out', 'Smoke rises beside a soot-covered ant.'],
   ['morning-coffee', 'Morning Coffee', 'An ant waves while holding a steaming teal mug.'],
@@ -6,15 +6,6 @@ const uploads = [
   ['special-delivery', 'Special Delivery', 'An ant holding a parcel gives a thumbs up.'],
   ['deep-in-thought', 'Deep in Thought', 'An ant rests its hand on its chin.']
 ];
-const originals = [
-  ['gm', 'GM', 'The ant waves while holding a steaming teal mug.'],
-  ['thinking', 'Thinking', 'The ant looks upward with one hand under its chin.'],
-  ['cooked', 'Cooked', 'Smoke curls above a slightly singed ant.'],
-  ['ship-it', 'Ship It', 'The ant holds a taped parcel and gives a thumbs up.'],
-  ['context-full', 'Context Full', 'Two eyes peek out of a pile of perforated printer paper.'],
-  ['lurking', 'Lurking', 'The ant peeks around the side of a beige CRT monitor.']
-];
-const stickers = [...uploads, ...originals];
 const id = name => document.getElementById(name);
 const list = id('sticker-list');
 const download = id('sticker-download');
@@ -35,7 +26,6 @@ function selectSticker(sticker) {
   id('sticker-image').src = download.href;
   id('sticker-image').alt = description;
   id('sticker-name').textContent = name;
-  id('sticker-format').textContent = uploads.includes(sticker) ? 'PNG · 1254 × 1254' : 'Transparent PNG · 480 × 480';
   feedback.textContent = '';
   for (const tile of list.children) tile.setAttribute('aria-pressed', String(tile.dataset.key === key));
 }
@@ -64,7 +54,7 @@ for (const sticker of stickers) {
   const image = document.createElement('img');
   image.alt = '';
   image.width = image.height = 320;
-  image.src = './art/stickers/' + (uploads.includes(sticker) ? 'thumbs/' + key + '.webp' : key + '.png');
+  image.src = './art/stickers/thumbs/' + key + '.webp';
   const label = document.createElement('span');
   label.textContent = name;
   button.append(image, label);
