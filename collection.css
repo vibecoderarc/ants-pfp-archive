@@ -146,3 +146,18 @@ dialog p,dialog input { margin-block:10px }
  .about { padding:16px }.about-portrait img { width:56px }.controls .export-actions { flex-wrap:wrap }
 }
 @media(prefers-reduced-motion:reduce) { .pfp-file,.ant-card,.sticker-file,.file-choice { transition:none; transform:none!important } }
+
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+.meme-grid .ant-card { display: flex; flex-direction: column }
+.meme-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f4eddf;
+}
