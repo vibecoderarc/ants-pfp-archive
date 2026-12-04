@@ -64,7 +64,7 @@ function displayFile(tile) {
   download.href = tile.href;
   download.download = 'ants-pfp-' + filename;
   byId('skin-feedback').textContent = '';
-  document.title = name + ' · ANTS PFPs';
+  document.title = name + ' · Colony Archive · ANTS';
   if (!detail.open) detail.showModal();
 }
 
@@ -83,7 +83,7 @@ function syncFile() {
   }
   const previous = active;
   active = null;
-  document.title = 'ANTS · PFP gallery';
+  document.title = 'ANTS · Colony Archive';
   if (detail.open) {
     detail.close();
     const target = returnFocus || previous;
@@ -174,7 +174,7 @@ byId('copy-skin').addEventListener('click', async () => {
     if (active === tile) announce('Press and hold the portrait, or right-click it, then choose Copy Image.');
   }
 });
-byId('share-gallery').addEventListener('click', () => copyLink(galleryUrl().href, 'Gallery'));
+byId('share-gallery').addEventListener('click', () => copyLink(galleryUrl().href, 'Colony Archive'));
 byId('share-skin').addEventListener('click', () => { if (active) copyLink(fileUrl(active), 'PFP'); });
 byId('about-open').addEventListener('click', () => byId('about-dialog').showModal());
 for (const button of document.querySelectorAll('[data-dismiss]')) {

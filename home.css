@@ -87,3 +87,8 @@ h3{font-size:18px;letter-spacing:-.04em;line-height:1.2}
   .replies{margin:32px 0}
 }
 @media(prefers-reduced-motion:reduce){.pick,.reply,.btn{transition:none;transform:none!important}}
+@media(max-width:380px){
+  .mast nav{gap:9px;font-size:13px}
+  .mast .brand{font-size:23px;gap:4px}
+  .mast .brand img{width:24px;height:24px}
+}
