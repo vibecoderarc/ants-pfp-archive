@@ -30,22 +30,18 @@ const colonyFiles = [
 const isArchive = document.body.dataset.edition === 'archive';
 const imageDirectory = new URL('./art/', document.currentScript.src);
 const folders = {
-  all: { title: 'All memes', path: 'A:\\colony\\memes' },
-  inference: { title: 'Inference', path: 'A:\\colony\\memes\\inference' },
-  trading: { title: 'Trading floor', path: 'A:\\colony\\memes\\trading-floor' }
+  all: 'All memes',
+  inference: 'Inference',
+  trading: 'Trading floor'
 };
 
 const directions = {
   'colony-os': {
-    name: 'Colony OS', title: isArchive ? 'Meme Explorer' : 'Inference Explorer', icon: 'window', pathIcon: 'folder',
-    pathLabel: 'Address', path: 'A:\\colony\\inference', count: '2 files',
-    collection: 'Files', detail: 'File properties', status: 'Inference', unit: 'file', color: '#354651',
+    name: 'Meme archive',
     art: isArchive ? colonyFiles : colonyFiles.slice(0, 2)
   },
   'night-terminal': {
-    name: 'Night Terminal', title: 'After Hours Terminal', icon: 'terminal', pathIcon: 'terminal',
-    pathLabel: 'cwd', path: '~/desk/after-hours', count: '2 captures',
-    collection: 'Capture index', detail: 'Selected capture', status: 'After hours', unit: 'capture', color: '#191d18',
+    name: 'After hours',
     art: [
       { id: 'sold-here', name: 'Sold Here', format: 'Flash capture', tile: 2,
         caption: 'the second i sold.',
@@ -56,9 +52,7 @@ const directions = {
     ]
   },
   'save-state': {
-    name: 'Save State', title: 'Memory Card', icon: 'card', pathIcon: 'card',
-    pathLabel: 'CARD 01', path: '/colony/saves', count: '2 slots used',
-    collection: 'Select a save', detail: 'Selected save', status: 'Memory card', unit: 'slot', color: '#3e463c',
+    name: 'Save state',
     art: [
       { id: 'exit-liquidity', name: 'Exit Liquidity', format: 'Slot 01', tile: 4,
         caption: "turns out i'm the exit.",
@@ -110,10 +104,6 @@ function setLocalView(piece, mode, folder = current.folder) {
   render();
 }
 
-function setIcon(id, icon) {
-  $(id).setAttribute('href', '#s-' + icon);
-}
-
 function tilePosition(piece, direction) {
   const index = direction === directions['colony-os'] ? direction.art.indexOf(piece) : piece.tile;
   const gaps = isArchive ? colonyFiles.length - 1 : 5;
@@ -140,7 +130,7 @@ function updateFiles(view) {
       const title = document.createElement('strong');
       title.textContent = piece.name;
       const format = document.createElement('small');
-      format.textContent = isArchive ? folders[piece.folder].title : (piece.format || 'PNG image');
+      format.textContent = isArchive ? folders[piece.folder] : (piece.format || 'PNG image');
       text.append(title, format);
       button.append(thumbnail, text);
       button.addEventListener('click', () => setLocalView(piece, current.mode));
@@ -166,8 +156,7 @@ function render() {
   const isReply = mode === 'reply';
   const filename = piece.id + (isReply ? '-reply' : '') + '.png';
   document.body.dataset.theme = key;
-  document.title = piece.name + ' · ' + direction.name + ' — ANTS';
-  document.querySelector('meta[name="theme-color"]').content = direction.color;
+  document.title = piece.name + ' · ANTS memes';
   for (const link of directionLinks) {
     if (link.dataset.direction === key) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -177,23 +166,15 @@ function render() {
     else link.removeAttribute('aria-current');
   }
   for (const button of formatButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-  $('app-title').textContent = direction.title;
-  setIcon('app-icon', direction.icon);
-  setIcon('path-icon', direction.pathIcon);
-  setIcon('viewer-icon', direction.icon);
-  $('path-label').textContent = direction.pathLabel;
-  $('path-text').textContent = isArchive ? folders[folder].path : direction.path;
-  $('file-count').textContent = isArchive ? files.length + ' files' : direction.count;
-  $('files-title').textContent = direction.collection;
-  $('detail-label').textContent = direction.detail;
+  $('app-title').textContent = direction.name;
   $('scene-title').textContent = piece.name;
   $('punchline').textContent = '“' + piece.caption + '”';
   $('file-name').textContent = filename;
   $('avatar').style.setProperty('--thumb-x', tilePosition(piece, direction));
   $('avatar').parentElement.setAttribute('role', 'img');
   $('avatar').parentElement.setAttribute('aria-label', '48-pixel circular profile preview of ' + piece.name);
-  const status = isArchive ? folders[folder].title : direction.status;
-  $('status-context').textContent = status + ' / ' + direction.unit + ' ' + (files.indexOf(piece) + 1) + ' of ' + files.length;
+  const status = isArchive ? folders[folder] : direction.name;
+  $('status-context').textContent = status + ' / scene ' + (files.indexOf(piece) + 1) + ' of ' + files.length;
   $('dimensions').textContent = '800 × ' + (isReply ? '896' : '800') + ' px · PNG';
   const src = new URL(filename, imageDirectory).href;
   artImage.alt = piece.alt + (isReply ? ' Caption reads “' + piece.caption + '”' : '');
@@ -254,7 +235,7 @@ async function copyImage() {
 
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
-  $('desk-content').focus();
+  $('main').focus();
 });
 function stepFile(offset) {
   const files = current.files;

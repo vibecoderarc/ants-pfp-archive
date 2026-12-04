@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf7eb">
+  <meta name="theme-color" content="#fbf8ef">
   <meta name="description" content="The original ANTS collection. Browse twelve orange-ant PFPs and download a PNG.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ANTS — The PFP Archive">
@@ -16,12 +16,13 @@
   <link rel="icon" href="./art/favicon.png" type="image/png">
   <link rel="preload" href="./fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./style.css">
   <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./collection.css?v=1">
+  <script defer src="./site.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#archive">Skip to the PFP archive</a>
-  <svg class="symbol-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<body >
+<svg class="symbol-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><g fill="currentColor" stroke="none"><circle cx="7.6" cy="7.6" r="1.5"/><circle cx="16.4" cy="7.6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="7.6" cy="16.4" r="1.5"/><circle cx="16.4" cy="16.4" r="1.5"/></g></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx=".9"/><rect x="14" y="3.5" width="6.5" height="6.5" rx=".9"/><rect x="3.5" y="14" width="6.5" height="6.5" rx=".9"/><rect x="14" y="14" width="6.5" height="6.5" rx=".9"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
@@ -31,40 +32,20 @@
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6m4-10 6-6M4 20l6-6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-10"/></symbol>
   </svg>
-  <header class="masthead" id="top">
-    <div class="wrap nav-inner">
-      <a class="wordmark" href="#top" aria-label="ANTS home"><span class="brand-mark" aria-hidden="true"><i class="feeler feeler-a"></i><i class="feeler feeler-b"></i><i class="bug-eye eye-a"></i><i class="bug-eye eye-b"></i><i class="bug-smile"></i></span><span>ANTS</span></a>
-      <nav aria-label="Main navigation">
-        <a class="nav-link archive-link" href="#archive">Archive</a>
-        <a class="nav-link" href="#about">About</a>
-        <button class="button random-button" type="button" id="random-ant"><svg class="icon"><use href="#i-dice"/></svg><span>Random ant</span></button>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span>Anthropic-inspired PFPs</p>
-          <h1 id="hero-title">Meet the<br><em>colony.</em></h1>
-          <p class="intro">One very unbothered orange ant. Twelve different moods. Pick one for your profile or drop it in the replies.</p>
-          <a class="button primary hero-button" href="./"><svg class="icon"><use href="#i-grid"/></svg>Open Colony OS</a>
-        </div>
-        <div class="hero-art">
-          <div class="sun" aria-hidden="true"></div>
-          <div class="halftone halftone-left" aria-hidden="true"></div>
-          <div class="halftone halftone-right" aria-hidden="true"></div>
-          <span class="spark spark-one" aria-hidden="true"></span><span class="spark spark-two" aria-hidden="true"></span><span class="spark spark-three" aria-hidden="true"></span>
-          <img class="colony-art" src="./art/colony.webp" width="1240" height="827" fetchpriority="high" alt="Three orange ants from the colony, with the thoughtful original between a record collector and a raincoat-clad friend.">
-        </div>
-      </div>
-    </section>
-    <section class="archive wrap" id="archive" aria-labelledby="archive-title">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="./" aria-label="ANTS home"><img src="./home-art/base.webp" alt=""><span>ANTS</span></a>
+  <nav aria-label="Main navigation"><a href="./pfps/" aria-current="page">PFPs</a><a href="./memes.html">Memes</a><a href="./lab/#stickers">Stickers</a></nav>
+</div></header>
+<main id="main" class="wrap subpage classic" tabindex="-1">
+<header class="page-hero"><div><h1>The originals<span>.</span></h1><p>The first twelve ants, from the day crew to the wildcards.</p></div>
+<div class="page-art" aria-hidden="true"><img alt="" width="180" height="180" src="./art/thumbs/the-original.jpg"><img alt="" width="180" height="180" src="./art/thumbs/rain-check.jpg"></div></header>
+<section class="archive" id="archive" aria-labelledby="archive-title">
       <div class="archive-heading">
-        <h2 id="archive-title">The archive<span class="title-dot">.</span></h2>
+        <h2 id="archive-title">Original PFPs</h2>
         <span class="collection-count" id="collection-count">12 PFPs</span>
       </div>
-      <div class="toolbar">
+      <div class="toolbar"><button class="button" type="button" id="random-ant">Surprise me</button>
         <div class="filters" role="group" aria-label="Filter by crew">
           <button type="button" class="filter" data-crew="all" aria-pressed="true">All ants</button>
           <button type="button" class="filter" data-crew="Day crew" aria-pressed="false">Day crew</button>
@@ -81,14 +62,13 @@
       </div></noscript>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-inner">
+      <div class="about-inner">
         <div class="about-portrait"><img src="./art/thumbs/the-original.jpg" alt="" loading="lazy"></div>
         <div class="about-copy"><h2 id="about-title">Why ants?</h2><p>It started with the “ant” in Anthropic and an idea for a token paired with Anthropic stock. The chain and pairing details are still open. For now, the colony lives in profile pictures and reply threads.</p></div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="footer-brand" href="#top" aria-label="ANTS, back to top">ANTS<span>.</span></a><p>Independent community art.</p><a class="footer-top" href="#top">Back to top</a></div></footer>
-  <template id="ant-card-template">
+<footer class="wrap footer"><b>ANTS</b><button class="to-top" type="button">Back to top ↑</button></footer><template id="ant-card-template">
     <article class="ant-card">
       <button type="button" class="art-button" aria-haspopup="dialog">
         <img width="480" height="480" decoding="async" alt="">
@@ -119,5 +99,6 @@
     </div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>

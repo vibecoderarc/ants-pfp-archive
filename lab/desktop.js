@@ -2,8 +2,8 @@ import {createPrinter} from './reply.js';
 
 const id=name=>document.getElementById(name);
 const programs={
-  reply:['Reply Printer','Pick a colony scene, write the punchline and print a PNG for your replies.'],
-  stickers:['Sticker Drawer','Pick a reaction to copy or download with a transparent background.'],
+  reply:['Caption maker','Pick a scene, write a punchline, and download your reply.'],
+  stickers:['Reaction stickers','Pick a reaction to copy or download with a transparent background.'],
 };
 const reactions=[
   ['gm','GM','The ant waves while holding a steaming teal mug.'],
@@ -72,7 +72,12 @@ function showRoute(moveFocus=false){
   }
   const [label, lead] = programs[view];
   document.title = label + ' · ANTS';
-  id('window-name').textContent = label;
+  const nav = document.querySelectorAll('.mast nav a');
+  for (const link of nav) {
+    const current = view === 'reply' ? link.pathname.endsWith('/memes.html') : link.hash === '#stickers';
+    if (current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
   id('app-heading').textContent = label;
   id('app-lead').textContent = lead;
   id('share-page').querySelector('span').textContent = view === 'stickers' ? 'Share sticker' : 'Share reply';

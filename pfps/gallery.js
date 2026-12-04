@@ -5,7 +5,6 @@ const grid = byId('portrait-grid');
 const tiles = [...grid.querySelectorAll('[data-skin]')];
 const files = new Map(tiles.map(tile => [tile.dataset.skin, tile]));
 const families = { all: 'All PFPs', costumes: 'Costume collection', chain: 'On-chain', alt: 'Alt skins' };
-const pathNames = { costumes: 'costumes', chain: 'on-chain', alt: 'alt-skins' };
 const detail = byId('skin-dialog');
 const galleryRoot = new URL('./', location.href);
 let active = null;
@@ -22,9 +21,7 @@ function filterFiles() {
     tile.hidden = !(matchesFamily && words.includes(query));
     if (!tile.hidden) count++;
   }
-  byId('gallery-path').textContent = 'A:\\colony\\pfps' + (family === 'all' ? '' : '\\' + pathNames[family]);
-  byId('file-count').textContent = count + (count === 1 ? ' file' : ' files');
-  byId('gallery-status').textContent = count + (count === 1 ? ' PFP' : ' PFPs') + ' · Select a file to copy or download';
+  byId('gallery-status').textContent = count + (count === 1 ? ' PFP' : ' PFPs');
   byId('empty-files').hidden = count > 0;
 }
 
@@ -86,7 +83,7 @@ function syncFile() {
   }
   const previous = active;
   active = null;
-  document.title = 'ANTS · PFP Explorer';
+  document.title = 'ANTS · PFP gallery';
   if (detail.open) {
     detail.close();
     const target = returnFocus || previous;
