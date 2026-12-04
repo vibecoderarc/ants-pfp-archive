@@ -1,13 +1,9 @@
-import {createSwarm,drawSwarmThumbnail} from './swarm.js';
 import {createPrinter} from './reply.js';
-import {createCache} from './cache.js?v=80';
 
 const id=name=>document.getElementById(name);
 const programs={
-  swarm:['Swarm Simulator','Put compute in the field. Returning workers mark a trail that other ants can follow.'],
   reply:['Reply Printer','Pick a colony scene, write the punchline and print a PNG for your replies.'],
   stickers:['Sticker Drawer','Pick a reaction to copy or download with a transparent background.'],
-  cache:['Memory Cache','Turn over the cards and find the eight matching pairs. A new board arrives every day.']
 };
 const reactions=[
   ['gm','GM','The ant waves while holding a steaming teal mug.'],
@@ -17,7 +13,7 @@ const reactions=[
   ['context-full','Context Full','Two eyes peek out of a pile of perforated printer paper.'],
   ['lurking','Lurking','The ant peeks around the side of a beige CRT monitor.']
 ];
-let active='desktop',lastNotice,swarm,printer,cache,sticker;
+let active, lastNotice, printer, sticker;
 const root=new URL('./',location.href);
 function routeUrl(view,params=new URLSearchParams()){
   const url=new URL(root);
@@ -63,37 +59,39 @@ function createDrawer(){
 function readRoute(){
   const fragment=location.hash.slice(1),split=fragment.indexOf('?');
   const raw=split<0?fragment:fragment.slice(0,split);
-  return {view:Object.hasOwn(programs,raw)?raw:'desktop',query:new URLSearchParams(split<0?'':fragment.slice(split+1))};
+  return {view:Object.hasOwn(programs,raw)?raw:null,query:new URLSearchParams(split<0?'':fragment.slice(split+1))};
 }
 function showRoute(moveFocus=false){
   const {view,query}=readRoute();
-  if(active==='swarm'&&view!=='swarm')swarm?.leave();
-  if(active==='cache'&&view!=='cache')cache?.leave();
+  if (!view) { location.replace('../'); return; }
   const changed=active!==view;active=view;
-  id('desktop-home').hidden=view!=='desktop';id('program-window').hidden=view==='desktop';
+  id('program-window').hidden=false;
   for(const key of Object.keys(programs))id('panel-'+key).hidden=key!==view;
   for(const link of document.querySelectorAll('[data-tab]')){
     if(link.dataset.tab===view)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
-  const label=view==='desktop'?'The Inference Lab':programs[view][0];
-  document.title=label+' · ANTS Colony OS';
-  id('share-page').querySelector('span').textContent=view==='desktop'?'Share desktop':view==='stickers'?'Share sticker':view==='reply'?'Share reply':'Share program';
-  if(view!=='desktop'){
-    id('window-name').textContent=label;id('app-heading').textContent=label;id('app-lead').textContent=programs[view][1];
-    const actions={shareText,replaceRoute,routeUrl};
-    if(view==='swarm'){swarm??=createSwarm();swarm.enter();}
-    if(view==='reply'){printer??=createPrinter(actions);printer.enter(query);}
-    if(view==='cache'){cache??=createCache(actions);cache.enter(query);}
-    if(view==='stickers'){sticker??=createDrawer();sticker.enter(query);}
+  const [label, lead] = programs[view];
+  document.title = label + ' · ANTS';
+  id('window-name').textContent = label;
+  id('app-heading').textContent = label;
+  id('app-lead').textContent = lead;
+  id('share-page').querySelector('span').textContent = view === 'stickers' ? 'Share sticker' : 'Share reply';
+  const actions = {shareText, replaceRoute, routeUrl};
+  if (view === 'reply') {
+    printer ??= createPrinter(actions);
+    printer.enter(query);
+  } else {
+    sticker ??= createDrawer();
+    sticker.enter(query);
   }
-  if(changed&&moveFocus){
-    (view==='desktop'?id('main'):id('app-heading')).focus({preventScroll:true});window.scrollTo(0,0);
+  if (changed && moveFocus) {
+    id('app-heading').focus({preventScroll:true});
+    window.scrollTo(0,0);
   }
 }
 id('share-page').addEventListener('click',()=>{
-  const {view,query}=readRoute();shareText(routeUrl(view,query),view==='desktop'?'Desktop link copied.':'Link copied.');
+  const {view,query}=readRoute();shareText(routeUrl(view,query),'Link copied.');
 });
-for(const button of document.querySelectorAll('[data-manual]'))button.addEventListener('click',()=>id('manual').showModal());
 for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>id(button.dataset.close).close());
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',event=>{
   if(event.target!==dialog)return;
@@ -101,5 +99,4 @@ for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener(
 });
 document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();id('main').focus();});
 window.addEventListener('hashchange',()=>showRoute(true));
-drawSwarmThumbnail(id('swarm-thumb'));
 showRoute();
