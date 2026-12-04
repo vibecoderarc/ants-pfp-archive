@@ -44,6 +44,7 @@ input:not([type=radio]),select,textarea { padding:9px 12px; border:1px solid #8b
 .sheet-2 { background-image:url('./pfps/art/collection/sheet-2.webp') }
 .sheet-3 { background-image:url('./pfps/art/collection/sheet-3.webp') }
 .sheet-4 { background-image:url('./pfps/art/collection/sheet-4.webp') }
+.sheet-5 { background-image:url('./pfps/art/collection/sheet-5.webp') }
 .pfp-name,.sticker-file>span { border-top:1px solid var(--line); display:block; padding:10px 12px; font-weight:800 }
 .empty-files,.empty-state { text-align:center; margin:35px auto }
 .empty-files button,.empty-state button { margin-top:12px }
