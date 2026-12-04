@@ -87,7 +87,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 .mini-card.back{transform:rotate(-13deg) translateX(12%);color:#dcb57a;background:repeating-linear-gradient(45deg,#364d42 0 3px,#30483e 3px 7px)}
 .mini-card.back svg{width:49%;height:42%}
 .mini-card.face{transform:rotate(8deg);background:#f0ede3}
-.avatar-tile,.meme-tile{display:block;aspect-ratio:1;background-repeat:no-repeat;background-position:var(--x) var(--y,0%);background-image:url("../pfps/art/thumbnails.webp");background-size:500% 500%}
+.avatar-tile,.meme-tile{display:block;aspect-ratio:1;background-repeat:no-repeat;background-position:var(--x) var(--y,0%);background-image:url("../pfps/art/collection/sheet-1.webp");background-size:500% 500%}
 .mini-card .avatar-tile{width:100%}
 .meme-tile{background-image:url("../preview/art/colony-thumbs.webp");background-size:800% 100%}
 .collections{display:grid;grid-template-columns:1fr 1fr;gap:12px}

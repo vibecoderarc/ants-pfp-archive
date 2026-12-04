@@ -1,6 +1,6 @@
 import {createSwarm,drawSwarmThumbnail} from './swarm.js';
 import {createPrinter} from './reply.js';
-import {createCache} from './cache.js';
+import {createCache} from './cache.js?v=80';
 
 const id=name=>document.getElementById(name);
 const programs={

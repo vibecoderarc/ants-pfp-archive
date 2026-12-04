@@ -1,4 +1,4 @@
-import {portraits} from './portraits.js';
+import {portraits} from './portraits.js?v=80';
 
 export function dayKey(date=new Date()){return date.toISOString().slice(0,10);}
 export function validDay(value){
