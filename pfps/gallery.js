@@ -4,6 +4,9 @@ const byId = id => document.getElementById(id);
 const grid = byId('portrait-grid');
 const tiles = [...grid.querySelectorAll('[data-skin]')];
 const files = new Map(tiles.map(tile => [tile.dataset.skin, tile]));
+// Keep previously shared portrait links working after consolidating duplicates.
+files.set('the-original', files.get('base'));
+files.set('princess', files.get('peach'));
 const families = { all: 'All PFPs', costumes: 'Costume collection', chain: 'On-chain', alt: 'Alt skins' };
 const detail = byId('skin-dialog');
 const galleryRoot = new URL('./', location.href);

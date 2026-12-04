@@ -40,6 +40,7 @@ input:not([type=radio]),select,textarea { padding:9px 12px; border:1px solid #8b
 .pfp-file,.ant-card,.sticker-file,.file-choice { display:block; min-width:0; border:1.5px solid var(--ink); border-radius:13px; overflow:hidden; background:#fcf7f1; transition:transform .14s,box-shadow .14s }
 .pfp-file:hover,.ant-card:hover,.sticker-file:hover,.file-choice:hover { box-shadow:3px 4px var(--ink); transform:translateY(-2px) }
 .pfp-thumb,.file-thumb { display:block; aspect-ratio:1; width:100%; background-size:500% 500%; background-position:var(--tile-x) var(--tile-y); background-repeat:no-repeat }
+img.pfp-thumb { height:auto }
 .sheet-1 { background-image:url('./pfps/art/collection/sheet-1.webp') }
 .sheet-2 { background-image:url('./pfps/art/collection/sheet-2.webp') }
 .sheet-3 { background-image:url('./pfps/art/collection/sheet-3.webp') }
