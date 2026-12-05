@@ -39,6 +39,22 @@ h1 span{color:#fffae8}
 .card.left{left:29%;width:38%;transform:translate(-50%,-48%) rotate(-18deg)}
 .card.right{left:75%;width:38%;transform:translate(-50%,-46%) rotate(18deg)}
 .card.front b{background:#ffdf97}
+.token-details {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 24px;
+  margin-bottom:36px;
+  padding:16px 20px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff5d8;
+}
+.token-details h2 {font-size:clamp(20px,2.5vw,28px)}
+.token-contract {min-width:0}
+.token-contract strong {display:block;margin-bottom:3px;font-size:14px}
+.token-contract code {font-size:14px;overflow-wrap:anywhere;user-select:all}
 .section-head{gap:12px;margin-bottom:19px}
 h2{font-size:clamp(26px,2.8vw,43px);line-height:1.1;letter-spacing:-.065em}
 .section-head a{font-weight:750;font-size:15px;white-space:nowrap}
